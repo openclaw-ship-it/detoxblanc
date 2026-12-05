@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+logs/*.log
+logs/*.jsonl
+.DS_Store
+.idea/
+.vscode/
