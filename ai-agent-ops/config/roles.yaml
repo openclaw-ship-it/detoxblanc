@@ -1,0 +1,18 @@
+roles:
+  admin:
+    description: Toàn quyền, chạy mọi workflow
+    workflows: ["*"]
+  hr:
+    description: Nhân sự — chỉ các workflow văn bản
+    workflows:
+      - write_and_review
+      - analyze_only
+      - multi_review
+  dev:
+    description: Lập trình — pipeline AI-BA / AI-Dev / AI-QA
+    workflows:
+      - thesun_feature
+      - analyze_only
+  reviewer:
+    description: Soát độc lập — chỉ các workflow có AI-KS
+    workflows: []

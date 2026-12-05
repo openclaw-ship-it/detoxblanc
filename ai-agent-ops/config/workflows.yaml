@@ -1,0 +1,59 @@
+workflows:
+  - name: write_and_review
+    description: Phân tích -> Soạn -> Soát lại một yêu cầu viết nội dung
+    steps:
+      - agent: analyst
+        task: "{user_request}"
+        as: analysis
+
+      - agent: writer
+        task: "{user_request}"
+        context: "Phân tích yêu cầu:\n{analysis}"
+        as: draft
+
+      - agent: reviewer
+        task: "Hãy soát lại bản thảo dưới đây."
+        context: "Bản thảo:\n{draft}"
+        as: review
+
+  - name: analyze_only
+    description: Chỉ chạy bước phân tích yêu cầu
+    steps:
+      - agent: analyst
+        task: "{user_request}"
+        as: analysis
+
+  - name: multi_review
+    description: 3 reviewer chấm song song, planner tổng hợp (map-reduce)
+    steps:
+      - agent: writer
+        task: "{user_request}"
+        as: draft
+      - parallel:
+          - agent: reviewer
+            task: "Soát chính tả và ngữ pháp."
+            context: "{draft}"
+          - agent: reviewer
+            task: "Soát logic và tính đầy đủ thông tin."
+            context: "{draft}"
+          - agent: reviewer
+            task: "Đề xuất cải thiện phong cách hành văn."
+            context: "{draft}"
+        as: reviews
+      - agent: planner
+        task: "Tổng hợp các góp ý thành kế hoạch sửa đổi bản thảo."
+        context: "Bản thảo:\n{draft}\n\nGóp ý:\n{reviews}"
+
+  - name: thesun_feature
+    description: Luồng phát hành tính năng THE SUN — AI-BA → AI-Dev → AI-QA
+    steps:
+      - agent: ai_ba
+        task: "{user_request}"
+        as: spec
+      - agent: ai_dev
+        task: "Hiện thực theo đặc tả sau."
+        context: "{spec}"
+        as: code
+      - agent: ai_qa
+        task: "Kiểm thử code dưới đây theo đặc tả."
+        context: "Đặc tả:\n{spec}\n\nCode:\n{code}"

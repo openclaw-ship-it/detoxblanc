@@ -1,0 +1,7 @@
+anthropic>=0.40.0
+pyyaml>=6.0
+python-dotenv>=1.0.0
+rich>=13.0.0
+# Optional (M-04 live dashboard):
+fastapi>=0.110
+uvicorn>=0.27

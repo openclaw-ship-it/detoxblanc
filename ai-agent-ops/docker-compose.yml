@@ -1,0 +1,19 @@
+services:
+  ai-agent-ops:
+    build: .
+    image: ai-agent-ops:latest
+    env_file: .env
+    volumes:
+      - ./logs:/app/logs
+      - ./config:/app/config
+    command: ["python", "main.py", "list"]
+
+  dashboard:
+    image: ai-agent-ops:latest
+    env_file: .env
+    ports:
+      - "8765:8765"
+    volumes:
+      - ./logs:/app/logs
+      - ./config:/app/config
+    command: ["python", "scripts/live_dashboard.py"]
